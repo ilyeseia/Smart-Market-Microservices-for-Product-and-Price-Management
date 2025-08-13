@@ -1,9 +1,8 @@
 from beanie import Document
 from datetime import date
 
-class Prix(Document):
-    produit_id: str
-    prix: float
-    unite: str
-    source: str
+class Price(Document):
+    product_id: str
+    price: float
+    currency: str
     date: date

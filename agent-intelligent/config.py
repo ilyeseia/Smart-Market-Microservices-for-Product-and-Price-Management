@@ -9,8 +9,8 @@ API_KEY = os.getenv("BROWSER_USE_API_KEY", "bu_58Y8QhRvrrKBFz4NNinNn1pAhYexch3Vb
 BROWSER_USE_URL = "https://api.browser-use.com/browser"
 
 # إعدادات الخدمات
-PRIX_SERVICE_URL = os.getenv("PRIX_SERVICE_URL", "http://localhost:8002/prix")
-PRODUITS_SERVICE_URL = os.getenv("PRODUITS_SERVICE_URL", "http://localhost:8003/produits")
+PRIX_SERVICE_URL = os.getenv("PRIX_SERVICE_URL", "http://prix-service:8000/prices")
+PRODUITS_SERVICE_URL = os.getenv("PRODUITS_SERVICE_URL", "http://produits-service:8000/products")
 
 # إعدادات جمع البيانات
 SCRAPING_INTERVAL = int(os.getenv("SCRAPING_INTERVAL", "3600"))  # كل ساعة

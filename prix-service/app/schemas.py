@@ -1,9 +1,11 @@
 from pydantic import BaseModel
 from datetime import date
 
-class PrixModel(BaseModel):
-    produit_id: str
-    prix: float
-    unite: str
-    source: str
+class PriceCreate(BaseModel):
+    product_id: str
+    price: float
+    currency: str
     date: date
+
+class PriceOut(PriceCreate):
+    id: str

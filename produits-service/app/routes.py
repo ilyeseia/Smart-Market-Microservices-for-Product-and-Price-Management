@@ -1,24 +1,28 @@
-from fastapi import APIRouter, HTTPException
-from app.models import Produit
-from app.schemas import ProduitModel
+from fastapi import APIRouter, HTTPException, status
 from typing import List
 from beanie import PydanticObjectId
+from app.models import Product
+from app.schemas import ProductCreate, ProductOut
 
 router = APIRouter()
 
-@router.post("/produits", response_model=ProduitModel)
-async def create_produit(produit: ProduitModel):
-    new_produit = await Produit.create(**produit.dict())
-    return new_produit
+@router.get("/health")
+async def health():
+    return {"healthy": True}
 
-@router.get("/produits", response_model=List[ProduitModel])
-async def get_produits():
-    produits = await Produit.find_all().to_list()
-    return produits
+@router.post("/products", response_model=ProductOut, status_code=status.HTTP_201_CREATED)
+async def create_product(product: ProductCreate):
+    doc = await Product.create(**product.dict())
+    return ProductOut(id=str(doc.id), **product.dict())
 
-@router.get("/produits/{id}", response_model=ProduitModel)
-async def get_produit(id: PydanticObjectId):
-    produit = await Produit.get(id)
-    if not produit:
-        raise HTTPException(status_code=404, detail="Produit non trouvé")
-    return produit
+@router.get("/products", response_model=List[ProductOut])
+async def get_products():
+    products = await Product.find_all().to_list()
+    return [ProductOut(id=str(p.id), name=p.name, description=p.description) for p in products]
+
+@router.get("/products/{id}", response_model=ProductOut)
+async def get_product(id: PydanticObjectId):
+    product = await Product.get(id)
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return ProductOut(id=str(product.id), name=product.name, description=product.description)

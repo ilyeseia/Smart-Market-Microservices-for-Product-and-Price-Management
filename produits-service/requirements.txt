@@ -1,5 +1,5 @@
-fastapi
-uvicorn
-beanie
-motor
-pydantic
+fastapi==0.110.0
+uvicorn==0.29.0
+beanie==1.25.0
+motor==3.4.0
+pydantic==1.10.14

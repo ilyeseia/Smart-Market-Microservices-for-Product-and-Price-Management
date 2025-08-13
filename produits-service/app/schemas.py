@@ -1,7 +1,8 @@
 from pydantic import BaseModel
 
-class ProduitModel(BaseModel):
-    nom: str
-    unite: str
-    region: str
-    categorie: str
+class ProductCreate(BaseModel):
+    name: str
+    description: str
+
+class ProductOut(ProductCreate):
+    id: str
