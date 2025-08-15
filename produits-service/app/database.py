@@ -1,11 +1,10 @@
 from motor.motor_asyncio import AsyncIOMotorClient
 from beanie import init_beanie
 from app.models import Produit
-import os
-
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://mongo:27017")
+from shared.config.settings import get_database_url
 
 async def connect_db():
-    client = AsyncIOMotorClient(MONGO_URI)
+    mongo_uri = get_database_url('produits')
+    client = AsyncIOMotorClient(mongo_uri)
     db = client["produits_db"]
     await init_beanie(database=db, document_models=[Produit])

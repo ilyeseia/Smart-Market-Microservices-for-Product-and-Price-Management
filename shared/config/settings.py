@@ -7,10 +7,14 @@ from typing import Dict, Any
 
 # إعدادات قاعدة البيانات
 DATABASE_CONFIG = {
-    'host': os.getenv('DB_HOST', 'localhost'),
-    'port': int(os.getenv('DB_PORT', 5432)),
-    'user': os.getenv('DB_USER', 'user'),
-    'password': os.getenv('DB_PASSWORD', 'password'),
+    'prix': {
+        'host': os.getenv('PRIX_DB_HOST', 'prix-db'),
+        'port': int(os.getenv('PRIX_DB_PORT', 27017)),
+    },
+    'produits': {
+        'host': os.getenv('PRODUITS_DB_HOST', 'produits-db'),
+        'port': int(os.getenv('PRODUITS_DB_PORT', 27017)),
+    }
 }
 
 # إعدادات الخدمات
@@ -63,7 +67,10 @@ LOGGING_CONFIG = {
 
 def get_database_url(service_name: str) -> str:
     """إرجاع رابط قاعدة البيانات لخدمة معينة"""
-    return f"postgresql://{DATABASE_CONFIG['user']}:{DATABASE_CONFIG['password']}@{DATABASE_CONFIG['host']}:{DATABASE_CONFIG['port']}/{service_name}_db"
+    config = DATABASE_CONFIG.get(service_name)
+    if not config:
+        raise ValueError(f"Database for service {service_name} not found in configuration")
+    return f"mongodb://{config['host']}:{config['port']}"
 
 def get_service_url(service_name: str) -> str:
     """إرجاع رابط الخدمة"""
