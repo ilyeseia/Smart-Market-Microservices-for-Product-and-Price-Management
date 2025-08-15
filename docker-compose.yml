@@ -24,6 +24,8 @@ services:
       - DATABASE_URL=postgresql://user:password@prix-db:5432/prix_db
     depends_on:
       - prix-db
+    volumes:
+      - ./shared:/app/shared
     networks:
       - microservices-network
 
@@ -36,30 +38,24 @@ services:
       - DATABASE_URL=postgresql://user:password@produits-db:5432/produits_db
     depends_on:
       - produits-db
+    volumes:
+      - ./shared:/app/shared
     networks:
       - microservices-network
 
   # قاعدة بيانات خدمة الأسعار
   prix-db:
-    image: postgres:13
-    environment:
-      - POSTGRES_DB=prix_db
-      - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=password
+    image: mongo:latest
     volumes:
-      - prix_db_data:/var/lib/postgresql/data
+      - prix_db_data:/data/db
     networks:
       - microservices-network
 
   # قاعدة بيانات خدمة المنتجات
   produits-db:
-    image: postgres:13
-    environment:
-      - POSTGRES_DB=produits_db
-      - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=password
+    image: mongo:latest
     volumes:
-      - produits_db_data:/var/lib/postgresql/data
+      - produits_db_data:/data/db
     networks:
       - microservices-network
 

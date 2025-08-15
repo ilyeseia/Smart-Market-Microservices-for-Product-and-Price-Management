@@ -1,10 +1,13 @@
-import httpx
+from shared.common.utils import AsyncServiceClient
+from shared.config.settings import get_service_url
 
 async def check_produit_exists(produit_id: str) -> bool:
-    PRODUIT_SERVICE_URL = "http://produits-api:8000/produits"
+    produits_service_url = get_service_url("produits_service")
+    client = AsyncServiceClient(produits_service_url)
     try:
-        async with httpx.AsyncClient() as client:
-            resp = await client.get(f"{PRODUIT_SERVICE_URL}/{produit_id}")
-            return resp.status_code == 200
-    except Exception as e:
+        # We need to handle the response from the service.
+        # The service now returns a ResponseFormatter object.
+        response = await client.get(f"/produits/{produit_id}")
+        return response.get("success", False)
+    except Exception:
         return False

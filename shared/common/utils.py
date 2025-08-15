@@ -4,6 +4,7 @@
 
 import logging
 import requests
+import httpx
 from typing import Dict, Any, Optional
 from functools import wraps
 import time
@@ -41,6 +42,37 @@ class ServiceClient:
         except requests.exceptions.RequestException as e:
             logger.error(f"خطأ في طلب POST إلى {url}: {e}")
             raise
+
+class AsyncServiceClient:
+    """Async client for communicating with other services"""
+
+    def __init__(self, base_url: str, timeout: int = 30):
+        self.base_url = base_url.rstrip('/')
+        self.timeout = timeout
+
+    async def get(self, endpoint: str, params: Optional[Dict] = None) -> Dict[str, Any]:
+        """GET request"""
+        url = f"{self.base_url}/{endpoint.lstrip('/')}"
+        async with httpx.AsyncClient() as client:
+            try:
+                response = await client.get(url, params=params, timeout=self.timeout)
+                response.raise_for_status()
+                return response.json()
+            except httpx.RequestError as e:
+                logger.error(f"Error in GET request to {url}: {e}")
+                raise
+
+    async def post(self, endpoint: str, data: Optional[Dict] = None) -> Dict[str, Any]:
+        """POST request"""
+        url = f"{self.base_url}/{endpoint.lstrip('/')}"
+        async with httpx.AsyncClient() as client:
+            try:
+                response = await client.post(url, json=data, timeout=self.timeout)
+                response.raise_for_status()
+                return response.json()
+            except httpx.RequestError as e:
+                logger.error(f"Error in POST request to {url}: {e}")
+                raise
 
 def retry(max_attempts: int = 3, delay: float = 1.0):
     """ديكوريتر لإعادة المحاولة"""
